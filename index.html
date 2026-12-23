@@ -398,6 +398,7 @@ b sup{font-family:var(--en);font-style:italic;font-weight:500;font-size:.62em;co
 @media (max-width:900px){.voices{grid-template-columns:1fr}}
 
 /* 場次與預約 */
+.theme-pill[hidden],.theme-card[hidden]{display:none!important}
 .theme-pill{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0 0;padding:6px 14px 6px 6px;border:1px solid var(--apricot);background:#fff;color:var(--ink);text-decoration:none;font-size:14px;transition:background .25s,border-color .25s}
 .theme-pill:hover{background:var(--peach);border-color:var(--apricot-deep)}
 .theme-pill em{font-style:normal;background:var(--apricot-deep);color:#fff;font-size:12px;letter-spacing:.1em;padding:3px 8px}
@@ -898,10 +899,12 @@ footer{background:var(--ink);color:var(--pearl);padding:clamp(56px,6vw,80px) 0 c
 /* 每月更新場次：只要改這裡。vip:true 的場次會顯示為「VIP 專屬」，不能選擇報名。
    特別場次可加 title（場次名稱）、note（備註）、badge（標籤，例如即將額滿），以及 en 英文版。 */
 const SESSIONS=[
-  {date:'11/27（五）',time:'晚上 7:30–9:30',title:'暖冬美肌派對',note:'11 月最後一場',badge:'即將額滿',en:{title:'Winter Glow Party',note:'Last class in November',badge:'Almost full'}},
   {date:'12/11（五）',time:'晚上 7:30–9:30'},
   {date:'12/19（六）',time:'下午 2:00–4:00',vip:true},
-  {date:'12/27（日）',time:'下午 2:00–4:00'}
+  {date:'12/27（日）',time:'下午 2:00–4:00'},
+  {date:'1/10（日）',time:'下午 2:30–4:30'},
+  {date:'1/16（六）',time:'下午 2:00–4:00'},
+  {date:'1/30（六）',time:'下午 2:00–4:00'}
 ];
 /* 過期場次：同一個月內顯示「已額滿」且不能選；上個月以前的自動隱藏。也可以手動加 full:true 標成已額滿 */
 (function(){const now=new Date(),cm=now.getMonth()+1;for(let i=SESSIONS.length-1;i>=0;i--){const m=SESSIONS[i].date.match(/^(\d+)\/(\d+)/);if(!m)continue;
@@ -914,7 +917,10 @@ const THEMES={
   12:{name:'暖冬抗老',
       desc:'天氣變冷，肌膚容易乾燥、細紋更明顯。這個月一起學冬季保濕與抗老的保養順序。',
       en:{name:'Winter Anti-Aging', desc:'Cold weather leaves skin drier and fine lines more visible. This month, learn a winter routine for hydration and anti-aging.'}},
-  1:null  /* 1 月主題：確定後填入，格式同上 */
+  1:{name:'暖冬抗老',
+      desc:'天氣變冷，肌膚容易乾燥、細紋更明顯。這個月一起學冬季保濕與抗老的保養順序。',
+      en:{name:'Winter Anti-Aging', desc:'Cold weather leaves skin drier and fine lines more visible. This month, learn a winter routine for hydration and anti-aging.'}},
+  2:null  /* 2 月主題：確定後填入，格式同上 */
 };
 const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function sessMonth(s){const m=s.date.match(/^(\d+)\//);return m?+m[1]:0;}
